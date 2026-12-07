@@ -1,0 +1,282 @@
+[
+  {
+    "action": "stage-volunteer-roster",
+    "data": {
+      "revision": "feed-a",
+      "records": [
+        {
+          "id": "lin-mentor",
+          "site": "orchard",
+          "role": "mentor",
+          "tasks": [
+            "slider",
+            "patch"
+          ],
+          "languages": [
+            "en",
+            "es"
+          ],
+          "certification": 3,
+          "available_from": 1796599100,
+          "available_to": 1796619200,
+          "last_confirmed": 1796599940,
+          "max_load": 3,
+          "load": 1,
+          "trainee_for": []
+        },
+        {
+          "id": "vale-novice",
+          "site": "orchard",
+          "role": "novice",
+          "tasks": [
+            "slider",
+            "patch"
+          ],
+          "languages": [
+            "en",
+            "es"
+          ],
+          "certification": 1,
+          "available_from": 1796599100,
+          "available_to": 1796619200,
+          "last_confirmed": 1796599940,
+          "max_load": 3,
+          "load": 1,
+          "trainee_for": [
+            "slider"
+          ]
+        },
+        {
+          "id": "wren-mentor",
+          "site": "orchard",
+          "role": "mentor",
+          "tasks": [
+            "slider",
+            "patch"
+          ],
+          "languages": [
+            "en",
+            "es"
+          ],
+          "certification": 3,
+          "available_from": 1796599100,
+          "available_to": 1796619200,
+          "last_confirmed": 1796556800,
+          "max_load": 3,
+          "load": 1,
+          "trainee_for": []
+        },
+        {
+          "id": "orion-novice",
+          "site": "orchard",
+          "role": "novice",
+          "tasks": [
+            "slider",
+            "patch"
+          ],
+          "languages": [
+            "ja"
+          ],
+          "certification": 1,
+          "available_from": 1796599100,
+          "available_to": 1796619200,
+          "last_confirmed": 1796599940,
+          "max_load": 3,
+          "load": 1,
+          "trainee_for": [
+            "slider"
+          ]
+        },
+        {
+          "id": "bad-volunteer",
+          "site": "orchard",
+          "role": "novice",
+          "tasks": [
+            "slider",
+            "patch"
+          ],
+          "languages": [
+            "en",
+            "es"
+          ],
+          "certification": 5,
+          "available_from": 1796599100,
+          "available_to": 1796619200,
+          "last_confirmed": 1796599940,
+          "max_load": 3,
+          "load": 1,
+          "trainee_for": [
+            "slider"
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 4,
+      "quarantined": 1
+    }
+  },
+  {
+    "action": "publish-volunteer-roster",
+    "data": {
+      "revision": "feed-a",
+      "expected_epoch": 0
+    },
+    "expect": {
+      "epoch": 1,
+      "revision": "feed-a"
+    }
+  },
+  {
+    "action": "inspect-repair-roster-capacity",
+    "data": {
+      "site": "orchard",
+      "as_of": 1796600000
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "recommend-repair-team",
+    "data": {
+      "offer_id": "offerA",
+      "as_of": 1796600000,
+      "start_at": 1796600600,
+      "end_at": 1796607200,
+      "site": "orchard",
+      "tasks": [
+        "slider",
+        "patch"
+      ],
+      "minimum_mentor_level": 3,
+      "visitor_language": "es",
+      "allow_mentor_only": false
+    },
+    "expect": {
+      "status": "offered",
+      "epoch": 1,
+      "watermark": 0
+    }
+  },
+  {
+    "action": "dispatch-repair-team",
+    "data": {
+      "commitment_id": "decisionA",
+      "offer_id": "offerA",
+      "option_id": "lin-mentor+vale-novice",
+      "as_of": 1796600010
+    },
+    "expect": {
+      "active": true,
+      "commitment_id": "decisionA",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "post-volunteer-absence",
+    "data": {
+      "target": "lin-mentor",
+      "sequence": 1,
+      "disposition": "blocked",
+      "reason": "导师临时请假，停分配下午时段",
+      "noticed_at": 1796600015,
+      "start_at": 1796600600,
+      "end_at": 1796607200
+    },
+    "expect": {
+      "watermark": 1
+    }
+  },
+  {
+    "action": "inspect-repair-dispatch",
+    "data": {
+      "commitment_id": "decisionA",
+      "as_of": 1796600020
+    },
+    "expect": {
+      "review_required": true,
+      "impediments": [
+        "lin-mentor"
+      ]
+    }
+  },
+  {
+    "action": "dispatch-repair-team",
+    "data": {
+      "commitment_id": "late-issue",
+      "offer_id": "offerA",
+      "option_id": "lin-mentor+vale-novice",
+      "as_of": 1796600021
+    },
+    "error": 409
+  },
+  {
+    "action": "recommend-repair-team",
+    "data": {
+      "offer_id": "no-match",
+      "as_of": 1796600022,
+      "start_at": 1796600600,
+      "end_at": 1796607200,
+      "site": "orchard",
+      "tasks": [
+        "slider",
+        "patch"
+      ],
+      "minimum_mentor_level": 3,
+      "visitor_language": "es",
+      "allow_mentor_only": false
+    },
+    "expect": {
+      "status": "no_match",
+      "watermark": 1
+    }
+  },
+  {
+    "action": "cancel-repair-dispatch",
+    "data": {
+      "commitment_id": "decisionA",
+      "as_of": 1796600023,
+      "reason": "改走人工核实流程"
+    },
+    "expect": {
+      "active": false
+    }
+  },
+  {
+    "action": "post-volunteer-absence",
+    "data": {
+      "target": "lin-mentor",
+      "sequence": 2,
+      "disposition": "clear",
+      "reason": "导师重新签到并有空接诊",
+      "noticed_at": 1796600024,
+      "start_at": 1796600600,
+      "end_at": 1796607200
+    },
+    "expect": {
+      "watermark": 2
+    }
+  },
+  {
+    "action": "recommend-repair-team",
+    "data": {
+      "offer_id": "offerB",
+      "as_of": 1796600025,
+      "start_at": 1796600600,
+      "end_at": 1796607200,
+      "site": "orchard",
+      "tasks": [
+        "slider",
+        "patch"
+      ],
+      "minimum_mentor_level": 3,
+      "visitor_language": "es",
+      "allow_mentor_only": false
+    },
+    "expect": {
+      "status": "offered",
+      "watermark": 2
+    }
+  }
+]
